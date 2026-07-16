@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, ScrollView, StyleSheet, SafeAreaView } from 'react-native';
+import { useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Typography } from '../../src/components/ui/Typography';
 import { Card } from '../../src/components/ui/Card';
@@ -7,19 +8,35 @@ import { EmptyState } from '../../src/components/ui/EmptyState';
 import { useTheme } from '../../src/hooks/useTheme';
 import { useTrajetos } from '../../src/hooks/useTrajetos';
 import { useLinhas } from '../../src/hooks/useLinhas';
+import { obterContadorAlertas } from '../../src/services/notificacoesService';
 
 export default function NotificacoesScreen() {
   const { theme } = useTheme();
   const styles = getStyles(theme);
   const { trajetos } = useTrajetos();
   const { getLinhaById } = useLinhas();
+  const [contadorAlertas, setContadorAlertas] = useState(0);
 
   const alertasAtivos = trajetos.filter((t) => t.alertaAtivo);
+
+  useFocusEffect(
+    React.useCallback(() => {
+      obterContadorAlertas().then(setContadorAlertas);
+    }, [])
+  );
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.header}>
         <Typography variant="h2" weight="bold">Alertas</Typography>
+        {contadorAlertas > 0 && (
+          <View style={styles.contadorChip}>
+            <Ionicons name="flame-outline" size={14} color={theme.colors.warning} />
+            <Typography variant="caption" weight="semibold" color="textSecondary">
+              {contadorAlertas} {contadorAlertas === 1 ? 'dia' : 'dias'} sem perder o ônibus
+            </Typography>
+          </View>
+        )}
       </View>
 
       {alertasAtivos.length === 0 ? (
@@ -66,6 +83,13 @@ function getStyles(theme) {
       paddingHorizontal: theme.spacing.md,
       paddingTop: theme.spacing.lg,
       paddingBottom: theme.spacing.md,
+      gap: 6,
+    },
+    contadorChip: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4,
+      alignSelf: 'flex-start',
     },
     content: {
       paddingHorizontal: theme.spacing.md,

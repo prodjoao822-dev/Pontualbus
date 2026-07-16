@@ -8,8 +8,10 @@
  */
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const CANAL_ANDROID = 'alertas_onibus';
+const CHAVE_CONTADOR = '@pontualbus:contador_alertas_disparados';
 
 const DIA_PARA_WEEKDAY = {
   Dom: 1,
@@ -91,6 +93,7 @@ export async function agendarAlertasTrajeto(trajeto, linha) {
           content: {
             title: `Linha ${linha.numero} saindo em ${trajeto.minutosAntes} min`,
             body: `${linha.nome} tem partida programada às ${trajeto.horario}.`,
+            data: { tipo: 'alerta_trajeto' },
           },
           trigger: {
             type: Notifications.SchedulableTriggerInputTypes.WEEKLY,
@@ -115,5 +118,50 @@ export async function cancelarAlertasTrajeto(notificationIds = []) {
     await Promise.all(notificationIds.map((id) => Notifications.cancelScheduledNotificationAsync(id)));
   } catch (erro) {
     console.warn('[notificacoesService] Não foi possível cancelar o alerta:', erro);
+  }
+}
+
+// ─── Contador "dias sem perder o ônibus" ──────────────────────────────────────
+// Funcionalidade opcional e não crítica: incrementa a cada alerta de trajeto
+// efetivamente entregue. Qualquer falha aqui é apenas registrada em log e
+// nunca deve impedir o agendamento/cancelamento de alertas acima.
+
+export async function obterContadorAlertas() {
+  try {
+    const valor = await AsyncStorage.getItem(CHAVE_CONTADOR);
+    return valor ? parseInt(valor, 10) || 0 : 0;
+  } catch (erro) {
+    console.warn('[notificacoesService] Não foi possível ler o contador de alertas:', erro);
+    return 0;
+  }
+}
+
+async function registrarAlertaDisparado() {
+  try {
+    const atual = await obterContadorAlertas();
+    await AsyncStorage.setItem(CHAVE_CONTADOR, String(atual + 1));
+  } catch (erro) {
+    console.warn('[notificacoesService] Não foi possível registrar o contador de alertas:', erro);
+  }
+}
+
+/**
+ * Escuta notificações de alerta entregues enquanto o app está aberto
+ * (foreground ou background com JS ativo) e incrementa o contador.
+ * Limitação conhecida de notificações locais: alertas entregues com o
+ * app totalmente fechado não são contados. Retorna a subscription para
+ * o chamador poder limpar no unmount, ou null se a escuta falhar ao
+ * iniciar (nesse caso o resto do app segue funcionando normalmente).
+ */
+export function escutarAlertasDisparados() {
+  try {
+    return Notifications.addNotificationReceivedListener((evento) => {
+      if (evento.request?.content?.data?.tipo === 'alerta_trajeto') {
+        registrarAlertaDisparado();
+      }
+    });
+  } catch (erro) {
+    console.warn('[notificacoesService] Não foi possível escutar alertas disparados:', erro);
+    return null;
   }
 }
