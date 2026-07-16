@@ -164,8 +164,37 @@ A camada de hook abstrai a origem dos dados — a troca de mock para API real n�
 
 - Tecnologia: `expo-notifications` (já instalado)
 - Tipo MVP: **notificações locais agendadas** — sem servidor
-- Fluxo: usuário configura alerta → app agenda via expo-notifications → dispara no horário
+- Fluxo: usuário configura um trajeto frequente (linha + horário) em
+  Configurações → `notificacoesService.js` agenda um alerta semanal
+  recorrente (`SchedulableTriggerInputTypes.WEEKLY`) por dia de operação da
+  linha, N minutos antes do horário da tabela
+- **Importante**: o alerta é calculado sobre o horário programado, não sobre
+  GPS em tempo real do ônibus — não existe rastreamento ao vivo da frota no
+  MVP (ver seção "Pós-MVP" do ROADMAP.md)
+- O setup do `expo-notifications` (handler + canal Android) é feito sob
+  demanda, na primeira vez que o usuário agenda um alerta — não no boot do
+  app — para não arriscar a abertura do app caso o módulo nativo não esteja
+  disponível no cliente Expo Go usado para testar; falhas são capturadas e
+  degradam silenciosamente (o alerta simplesmente não é agendado)
 - Sem Firebase ou push server no escopo do MVP
+
+## Estratégia do círculo social "Amigos" (protótipo local)
+
+- `amigosService.js` implementa Amigos / Amigos Próximos / Encontros
+  (rolês) como um **protótipo 100% local**, sem conta de usuário nem
+  sincronização entre aparelhos — consistente com a decisão de "Sem login"
+  acima
+- Ao adicionar um amigo, o app gera uma coordenada simulada próxima da
+  localização real do usuário (via `expo-location`) só para alimentar o
+  mapa e o cálculo de distância da demonstração; a interface deixa isso
+  explícito ("posições simuladas") para não confundir com uma feature
+  multiusuário real
+- Um rolê guarda linha + terminal de encontro (reaproveita `TERMINAIS` de
+  `mapaService.js`) + participantes; o trajeto do grupo é calculado com o
+  mesmo `buscarRota` (OSRM) já usado na tela Mapa
+- Evolução futura (Pós-MVP): trocar `amigosService.js` por um backend real
+  (contas, presença, convites) sem alterar hooks/telas, que já consomem a
+  camada de serviço isoladamente
 
 ---
 

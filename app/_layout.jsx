@@ -1,12 +1,13 @@
-import { Tabs } from 'expo-router';
+import { Stack } from 'expo-router';
+import { ThemeProvider } from '../src/context/ThemeContext';
+import { AuthProvider } from '../src/context/AuthContext';
 
-export default function Layout() {
+export default function RootLayout() {
   return (
-    <Tabs>
-      {/* Tab: Home */}
-      {/* Tab: Mapa */}
-      {/* Tab: Favoritos */}
-      {/* Tab: Notificações */}
-    </Tabs>
+    <ThemeProvider>
+      <AuthProvider>
+        <Stack screenOptions={{ headerShown: false }} />
+      </AuthProvider>
+    </ThemeProvider>
   );
 }

@@ -41,7 +41,7 @@ Cada seção do projeto está numa subpágina numerada (01 a 12), na ordem em qu
 - **04 · Fluxo de Telas** — objetivo, elementos, ações, dados e estados de cada tela
 - **05 · Arquitetura & Estrutura de Pastas** — organização do projeto React Native
 - **06 · Modelo de Dados & Estratégia de API** — mocks e os cenários A/B de dados
-- **07 · Planejamento dos 4 Dias** — cronograma com objetivo, tarefas e critério de pronto
+- **07 · Planejamento dos 4 Dias** — cronograma com objetivo, tarefas e critério de pront
 - **08 · Backlog & Divisão de Tarefas** — backlog priorizado e responsabilidades
 - **09 · GitHub, Critérios de Aceitação & Plano de Testes** — padrão de commits e QA
 - **10 · [README.md](http://README.md)** — modelo pronto para colar no GitHub

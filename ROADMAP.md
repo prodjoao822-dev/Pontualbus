@@ -137,8 +137,25 @@ Melhorias identificadas para evolução do produto após o prazo acadêmico:
 | Integração com API real da GVBus | Alta | Fetch/Axios |
 | Tempo real de chegada dos ônibus | Alta | WebSocket / API EPTC |
 | Notificações push (servidor) | Média | Firebase Cloud Messaging |
+| Amigos/Amigos Próximos multiusuário real (hoje é protótipo 100% local) | Média | Auth + backend em nuvem (ex.: Firebase/Supabase) |
 | Modo offline completo | Média | React Query cache |
 | Dark mode | Baixa | ColorScheme API |
 | Histórico de buscas | Baixa | AsyncStorage |
 | Compartilhar rota | Baixa | Share API |
 | Avaliação de linhas | Baixa | API própria |
+
+---
+
+## Funcionalidades adicionais (pós-Dia 4)
+
+Implementadas depois da entrega inicial do MVP, seguindo a mesma arquitetura
+local (sem login, sem backend):
+
+- **Fale conosco**: canais diretos (telefone, WhatsApp, e-mail), atalho de
+  emergência e formulário de reclamação (`mailto:` pré-preenchido — sem
+  backend próprio de tickets)
+- **Configurações → Meus trajetos**: linha + horário habitual + alerta de
+  saída (notificação local agendada, baseada na tabela de horários)
+- **Amigos / Amigos Próximos / Encontros**: protótipo local de círculo
+  social com posições simuladas e rolês com trajeto de grupo (ver
+  ARQUITETURA.md, seção "Estratégia do círculo social")

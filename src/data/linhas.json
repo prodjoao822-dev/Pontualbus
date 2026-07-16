@@ -1,1 +1,281 @@
-[]
+[
+  {
+    "id": "1",
+    "numero": "800",
+    "nome": "T. Laranjeiras / Jardim Camburi",
+    "destino": "Jardim Camburi via T. Carapina",
+    "horario_saida": "20:00",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+    "horarios": ["05:30", "06:30", "07:30", "08:30", "09:30", "10:30", "12:00", "13:30", "15:00", "16:30", "18:00", "19:30", "20:00"]
+  },
+  {
+    "id": "2",
+    "numero": "801",
+    "nome": "T. Laranjeiras / T. Carapina",
+    "destino": "Via Valparaíso / Jardim Limoeiro",
+    "horario_saida": "20:15",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+    "horarios": ["05:45", "06:45", "07:45", "09:00", "10:30", "12:00", "13:30", "15:00", "16:30", "18:00", "19:30", "20:15"]
+  },
+  {
+    "id": "3",
+    "numero": "802",
+    "nome": "Divinópolis / T. Laranjeiras",
+    "destino": "Via Centro da Serra",
+    "horario_saida": "20:30",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex"],
+    "horarios": ["06:00", "07:30", "09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "20:30"]
+  },
+  {
+    "id": "4",
+    "numero": "803",
+    "nome": "Pitanga / T. Laranjeiras",
+    "destino": "Via Barcelona",
+    "horario_saida": "20:00",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+    "horarios": ["05:30", "07:00", "09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "20:00"]
+  },
+  {
+    "id": "5",
+    "numero": "804",
+    "nome": "Centro Industrial / T. Laranjeiras",
+    "destino": "Centro Industrial",
+    "horario_saida": "20:45",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex"],
+    "horarios": ["06:00", "07:00", "08:00", "09:30", "11:30", "13:30", "15:30", "17:30", "19:30", "20:45"]
+  },
+  {
+    "id": "6",
+    "numero": "805",
+    "nome": "T. Laranjeiras / Feu Rosa",
+    "destino": "Circular",
+    "horario_saida": "21:00",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"],
+    "horarios": ["05:30", "06:30", "07:30", "09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "21:00"]
+  },
+  {
+    "id": "7",
+    "numero": "806",
+    "nome": "T. Jacaraípe / Nova Almeida",
+    "destino": "Via Parque Gaivotas",
+    "horario_saida": "20:30",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+    "horarios": ["06:00", "07:30", "09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "20:30"]
+  },
+  {
+    "id": "8",
+    "numero": "807",
+    "nome": "Barcelona / T. Laranjeiras",
+    "destino": "Terminal Laranjeiras",
+    "horario_saida": "20:00",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex"],
+    "horarios": ["05:30", "07:00", "09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "20:00"]
+  },
+  {
+    "id": "9",
+    "numero": "808",
+    "nome": "T. Laranjeiras / Mata da Serra",
+    "destino": "Via Maringá",
+    "horario_saida": "20:15",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+    "horarios": ["06:00", "07:30", "09:30", "11:30", "13:30", "15:30", "17:30", "19:30", "20:15"]
+  },
+  {
+    "id": "10",
+    "numero": "809",
+    "nome": "T. Laranjeiras / El Dorado",
+    "destino": "Via Porto Canoa",
+    "horario_saida": "21:00",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"],
+    "horarios": ["05:30", "07:00", "09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "21:00"]
+  },
+  {
+    "id": "11",
+    "numero": "810",
+    "nome": "São Francisco / T. Jacaraípe",
+    "destino": "Via Av. São Lucas",
+    "horario_saida": "20:30",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex"],
+    "horarios": ["06:00", "08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:30"]
+  },
+  {
+    "id": "12",
+    "numero": "813",
+    "nome": "Serra Dourada I / T. Laranjeiras",
+    "destino": "Terminal Laranjeiras",
+    "horario_saida": "20:45",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+    "horarios": ["05:30", "07:00", "09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "20:45"]
+  },
+  {
+    "id": "13",
+    "numero": "814",
+    "nome": "T. Laranjeiras / Cascata",
+    "destino": "Via Cascata II",
+    "horario_saida": "20:00",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex"],
+    "horarios": ["06:00", "08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00"]
+  },
+  {
+    "id": "14",
+    "numero": "815",
+    "nome": "T. Laranjeiras / IFES",
+    "destino": "IFES Serra",
+    "horario_saida": "20:30",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex"],
+    "horarios": ["06:30", "07:30", "09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "20:30"]
+  },
+  {
+    "id": "15",
+    "numero": "816",
+    "nome": "T. Laranjeiras / Parque Res. Tubarão",
+    "destino": "Parque Residencial Tubarão",
+    "horario_saida": "21:00",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+    "horarios": ["05:30", "07:00", "09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "21:00"]
+  },
+  {
+    "id": "16",
+    "numero": "817",
+    "nome": "Praia de Carapebus / T. Carapina",
+    "destino": "Via Arcelor Mittal",
+    "horario_saida": "20:15",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex"],
+    "horarios": ["05:30", "07:00", "09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "20:15"]
+  },
+  {
+    "id": "17",
+    "numero": "818",
+    "nome": "T. Jacaraípe / Enseada de Jacaraípe",
+    "destino": "Via Capuba",
+    "horario_saida": "20:45",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+    "horarios": ["06:00", "08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:45"]
+  },
+  {
+    "id": "18",
+    "numero": "819",
+    "nome": "T. Carapina / Central Carapina",
+    "destino": "Circular",
+    "horario_saida": "21:00",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"],
+    "horarios": ["06:00", "07:30", "09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "21:00"]
+  },
+  {
+    "id": "19",
+    "numero": "820",
+    "nome": "T. Jacaraípe / T. Carapina",
+    "destino": "Via Bicanga / Oceania",
+    "horario_saida": "20:30",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+    "horarios": ["05:30", "07:00", "09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "20:30"]
+  },
+  {
+    "id": "20",
+    "numero": "821",
+    "nome": "José de Anchieta / T. Carapina",
+    "destino": "Via Contauto",
+    "horario_saida": "20:00",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex"],
+    "horarios": ["06:00", "08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00"]
+  },
+  {
+    "id": "21",
+    "numero": "822",
+    "nome": "T. Laranjeiras / Alterosas",
+    "destino": "Circular",
+    "horario_saida": "21:00",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+    "horarios": ["05:30", "07:00", "09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "21:00"]
+  },
+  {
+    "id": "22",
+    "numero": "823",
+    "nome": "T. Jacaraípe / Porto Dourado",
+    "destino": "Porto Dourado",
+    "horario_saida": "20:45",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+    "horarios": ["06:00", "08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:45"]
+  },
+  {
+    "id": "23",
+    "numero": "824",
+    "nome": "T. Laranjeiras / Nova Carapina I e II",
+    "destino": "Nova Carapina I e II",
+    "horario_saida": "20:15",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+    "horarios": ["05:30", "07:00", "09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "20:15"]
+  },
+  {
+    "id": "24",
+    "numero": "825",
+    "nome": "T. Laranjeiras / Nova Carapina I e II",
+    "destino": "Nova Carapina I e II (variante)",
+    "horario_saida": "20:30",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex"],
+    "horarios": ["06:00", "08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:30"]
+  },
+  {
+    "id": "25",
+    "numero": "826",
+    "nome": "T. Carapina / Jardim Carapina",
+    "destino": "Circular",
+    "horario_saida": "21:00",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"],
+    "horarios": ["05:30", "07:00", "09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "21:00"]
+  },
+  {
+    "id": "26",
+    "numero": "827",
+    "nome": "Vista da Serra / T. Carapina",
+    "destino": "Via Campinho da Serra / BR-101",
+    "horario_saida": "20:00",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex"],
+    "horarios": ["06:00", "08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00"]
+  },
+  {
+    "id": "27",
+    "numero": "828",
+    "nome": "São Marcos / T. Laranjeiras",
+    "destino": "Terminal Laranjeiras",
+    "horario_saida": "20:45",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+    "horarios": ["05:30", "07:00", "09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "20:45"]
+  },
+  {
+    "id": "28",
+    "numero": "829",
+    "nome": "Planalto Serrano / T. Carapina",
+    "destino": "Via Área B",
+    "horario_saida": "20:30",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex"],
+    "horarios": ["06:00", "08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:30"]
+  },
+  {
+    "id": "29",
+    "numero": "830",
+    "nome": "Chácara Parreiral / T. Laranjeiras",
+    "destino": "Via Parq. Residencial Laranjeiras",
+    "horario_saida": "21:00",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+    "horarios": ["05:30", "07:00", "09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "21:00"]
+  },
+  {
+    "id": "30",
+    "numero": "831",
+    "nome": "T. Carapina / Bicanga",
+    "destino": "Via Manguinhos",
+    "horario_saida": "20:15",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+    "horarios": ["06:00", "08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:15"]
+  },
+  {
+    "id": "31",
+    "numero": "832",
+    "nome": "T. Laranjeiras / Vila Nova de Colares",
+    "destino": "Vila Nova de Colares",
+    "horario_saida": "20:30",
+    "dias": ["Seg", "Ter", "Qua", "Qui", "Sex"],
+    "horarios": ["06:00", "08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:30"]
+  }
+]
