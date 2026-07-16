@@ -26,6 +26,7 @@ O PontualBus permite consultar linhas de ônibus, horários, paradas e salvar fa
 | Detalhe da Linha | Horários, paradas e trajeto de uma linha |
 | Favoritos | Linhas e paradas salvas pelo usuário |
 | Notificações | Alertas configurados de chegada de ônibus |
+| Assistência | Hub de suporte: Recarga, Pontos de recarga, Wi-Fi a bordo, Amigos / Amigos Próximos, Encontros, Fale conosco, Configurações e Sobre (Amigos/Encontros exigem login) |
 
 ---
 
@@ -74,24 +75,42 @@ npx expo start
 
 ```
 pontualbus/
-├── app/                  # Rotas/telas (Expo Router - file-based)
-│   ├── _layout.tsx       # Tab Navigator raiz
-│   ├── index.tsx         # Home
-│   ├── mapa.tsx          # Mapa de paradas
-│   ├── favoritos.tsx     # Favoritos salvos
-│   ├── notificacoes.tsx  # Alertas
-│   └── linhas/           # Stack de linhas
-│       ├── index.tsx     # Lista de linhas
-│       └── [id].tsx      # Detalhe da linha
+├── app/                       # Rotas/telas (Expo Router - file-based, JSX)
+│   ├── _layout.jsx             # Stack raiz (Theme + Auth providers)
+│   ├── index.jsx               # Boas-vindas (entrada do app)
+│   ├── login.jsx                # Login simplificado (opcional)
+│   └── (tabs)/                  # Tab Navigator (5 tabs)
+│       ├── _layout.jsx
+│       ├── linhas/               # Tab Linhas (busca + lista + histórico)
+│       │   ├── index.jsx
+│       │   └── [id].jsx           # Detalhe da linha
+│       ├── mapa.jsx              # Tab Mapa (localização + rota via OSRM)
+│       ├── favoritos.jsx         # Tab Favoritos
+│       ├── notificacoes.jsx      # Tab Notificações / Alertas
+│       └── assistencia/          # Tab Assistência
+│           ├── index.jsx          # Hub de opções
+│           ├── amigos.jsx         # Amigos (requer login)
+│           ├── amigos-proximos.jsx
+│           ├── encontros.jsx      # Encontros / rolês (requer login)
+│           ├── recarga.jsx
+│           ├── pontos-recarga.jsx
+│           ├── wifi.jsx
+│           ├── fale-conosco.jsx
+│           ├── configuracoes.jsx
+│           └── sobre.jsx
 ├── src/
-│   ├── components/       # Componentes reutilizáveis
-│   ├── hooks/            # Custom hooks (estado reativo)
-│   ├── services/         # Lógica de dados e AsyncStorage
-│   ├── data/             # Mock JSON (linhas, paradas, horários)
-│   ├── styles/           # Tema, cores, tipografia
-│   └── utils/            # Funções utilitárias puras
-├── assets/               # Ícones, splash, imagens
-└── documentação/         # Wireframes e docs do professor
+│   ├── components/            # Componentes reutilizáveis (inclui ui/)
+│   ├── context/                # ThemeContext, AuthContext
+│   ├── hooks/                  # Custom hooks (estado reativo)
+│   ├── services/                # Lógica de dados, AsyncStorage e API
+│   ├── data/                    # Mock JSON (linhas, paradas, horários)
+│   ├── styles/                  # Tema, cores, tipografia
+│   └── utils/                   # Funções utilitárias puras
+├── server/                    # Backend Node.js/Express + Supabase
+│                                 (login simplificado e dados de Amigos/FAQ)
+├── supabase/                  # Schema SQL do backend
+├── assets/                    # Ícones, splash, imagens
+└── documentação/              # Wireframes e docs do professor
 ```
 
 ---
@@ -102,11 +121,12 @@ pontualbus/
 - [x] Dependências instaladas (SDK 54)
 - [x] Estrutura de pastas criada
 - [x] Documentação inicial
-- [ ] Telas principais implementadas
-- [ ] Navegação configurada
-- [ ] Mock data criado
-- [ ] AsyncStorage integrado
-- [ ] Polimento visual e testes
+- [x] Telas principais implementadas (Linhas, Detalhe da Linha, Mapa, Favoritos, Notificações, Assistência)
+- [x] Navegação configurada (Tab Navigator + Stacks aninhados via Expo Router)
+- [x] Mock data criado (`linhas.json`, `paradas.json`, `horarios.json`)
+- [x] AsyncStorage integrado (favoritos, histórico de buscas, tema, alertas)
+- [ ] Polimento visual e testes em dispositivo físico (pendente validação final)
+- [x] Funcionalidades extras pós-MVP: Amigos / Amigos Próximos / Encontros com backend próprio (Node.js/Express + Supabase), login opcional
 
 ---
 
@@ -114,19 +134,19 @@ pontualbus/
 
 ### Obrigatórios (eliminatórios)
 - [x] Projeto criado com Expo Go (não bare workflow)
-- [ ] Mínimo de 3 telas distintas com navegação funcional
-- [ ] Uso de useState e useEffect
+- [x] Mínimo de 3 telas distintas com navegação funcional (5 tabs + stacks + telas de Assistência)
+- [x] Uso de useState e useEffect
 - [x] Repositório público no GitHub
-- [ ] README com descrição, instruções e prints
-- [ ] App funcional em dispositivo físico
+- [ ] README com descrição, instruções e prints (faltam prints/screenshots)
+- [ ] App funcional em dispositivo físico (aguardando validação final em campo)
 
 ### Desejáveis (pontuação extra)
-- [ ] Integração com API pública
-- [x] Persistência de dados com AsyncStorage (instalado)
-- [ ] Tratamento de loading e estados de erro
-- [ ] Componentes reutilizáveis e bem organizados
-- [ ] Responsividade para diferentes tamanhos de tela
-- [ ] Acessibilidade (labels, contraste)
+- [x] Integração com API pública (Nominatim/OpenStreetMap para geocoding e OSRM para rotas, ver `src/services/mapaService.js`)
+- [x] Persistência de dados com AsyncStorage (favoritos, histórico, tema, alertas)
+- [x] Tratamento de loading e estados de erro (ex.: `mapa.jsx`, `EmptyState`, permissão de localização negada)
+- [x] Componentes reutilizáveis e bem organizados (`src/components/ui/`: Button, Card, Badge, Input, Toast, etc.)
+- [x] Responsividade para diferentes tamanhos de tela (layouts em flexbox/SafeAreaView, sem dimensões fixas)
+- [ ] Acessibilidade (labels, contraste) — ainda não implementado (`accessibilityLabel`/`accessibilityRole` pendentes)
 
 ---
 
