@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, FlatList, StyleSheet, TouchableOpacity, SafeAreaView } from 'react-native';
+import { View, FlatList, StyleSheet, TouchableOpacity, SafeAreaView, Share } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../../src/hooks/useTheme';
@@ -49,18 +49,41 @@ export default function DetalheLinhaScreen() {
     mostrarToast(`Horário ${proximoHorario} copiado`);
   };
 
+  const handleCompartilhar = async () => {
+    try {
+      await Share.share({
+        message: `Linha ${linha.numero} - ${linha.nome} (${linha.destino})\nPróxima partida: ${proximoHorario}\n\nConsultado no PontualBus 🚌`,
+      });
+    } catch {
+      mostrarToast('Não foi possível compartilhar');
+    }
+  };
+
   const renderHeaderRight = () => (
-    <TouchableOpacity
-      onPress={handleFavoritar}
-      style={styles.starButton}
-      hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-    >
-      <Ionicons
-        name={isFavorito ? 'star' : 'star-outline'}
-        size={24}
-        color={isFavorito ? theme.colors.warning : theme.colors.textSecondary}
-      />
-    </TouchableOpacity>
+    <View style={styles.headerActions}>
+      <TouchableOpacity
+        onPress={handleCompartilhar}
+        style={styles.headerActionButton}
+        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+        accessibilityLabel="Compartilhar linha"
+        accessibilityRole="button"
+      >
+        <Ionicons name="share-outline" size={24} color={theme.colors.textSecondary} />
+      </TouchableOpacity>
+      <TouchableOpacity
+        onPress={handleFavoritar}
+        style={styles.headerActionButton}
+        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+        accessibilityLabel={isFavorito ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
+        accessibilityRole="button"
+      >
+        <Ionicons
+          name={isFavorito ? 'star' : 'star-outline'}
+          size={24}
+          color={isFavorito ? theme.colors.warning : theme.colors.textSecondary}
+        />
+      </TouchableOpacity>
+    </View>
   );
 
   return (
@@ -156,7 +179,12 @@ function getStyles(theme) {
       flex: 1,
       paddingHorizontal: theme.spacing.md,
     },
-    starButton: {
+    headerActions: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.spacing.sm,
+    },
+    headerActionButton: {
       padding: theme.spacing.xs,
     },
     cabecalho: {
