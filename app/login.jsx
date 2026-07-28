@@ -50,7 +50,7 @@ export default function LoginScreen() {
       } else {
         await cadastrar({ nome: nome.trim(), email: email.trim(), senha, telefone: telefone.trim() || undefined });
       }
-      voltarParaApp();
+      router.replace('/(tabs)/linhas');
     } catch (erro) {
       mostrarToast(erro.message || 'Não foi possível continuar');
     } finally {
