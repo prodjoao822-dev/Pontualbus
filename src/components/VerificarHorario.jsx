@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import linhas from '../data/linhas.json';
+import { useTheme } from '../hooks/useTheme';
+import { Typography } from './ui/Typography';
+import { Ionicons } from '@expo/vector-icons';
 
 /**
  * Recebe o número de uma linha e calcula em tempo real
@@ -45,6 +48,8 @@ export function calcularProximo(numeroLinha) {
  */
 export function VerificarHorario({ numeroLinha }) {
   const [dados, setDados] = useState(calcularProximo(numeroLinha));
+  const { theme } = useTheme();
+  const styles = getStyles(theme);
 
   // Atualiza a cada 30 segundos automaticamente
   useEffect(() => {
@@ -58,12 +63,12 @@ export function VerificarHorario({ numeroLinha }) {
 
   function renderStatus() {
     if (jaPassou) {
-      return <Text style={styles.passou}>Já passou • {proximoHorario}</Text>;
+      return <Typography variant="body" weight="semibold" style={styles.passou}>Já passou • {proximoHorario}</Typography>;
     }
     if (status === 'chegando') {
-      return <Text style={styles.chegando}>Chegando em {minutosParaChegar} min!</Text>;
+      return <Typography variant="body" weight="bold" style={styles.chegando}>Chegando em {minutosParaChegar} min!</Typography>;
     }
-    return <Text style={styles.aCaminho}>Chega em {minutosParaChegar} min • {proximoHorario}</Text>;
+    return <Typography variant="body" weight="semibold" style={styles.aCaminho}>Chega em {minutosParaChegar} min • {proximoHorario}</Typography>;
   }
 
   return (
@@ -71,51 +76,40 @@ export function VerificarHorario({ numeroLinha }) {
       <TouchableOpacity
         style={styles.atualizarBtn}
         onPress={() => setDados(calcularProximo(numeroLinha))}
+        activeOpacity={0.7}
       >
-        <Text style={styles.atualizarTxt}>↻</Text>
+        <Ionicons name="refresh" size={16} color={theme.colors.textSecondary} />
       </TouchableOpacity>
       {renderStatus()}
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: '#fff',
-    borderRadius: 10,
-    padding: 12,
-    marginVertical: 6,
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOpacity: 0.07,
-    shadowRadius: 4,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-  },
-  passou: {
-    color: '#EA580C',
-    fontWeight: '600',
-    fontSize: 14,
-  },
-  chegando: {
-    color: '#16A34A',
-    fontWeight: '700',
-    fontSize: 14,
-  },
-  aCaminho: {
-    color: '#2563EB',
-    fontWeight: '600',
-    fontSize: 14,
-  },
-  atualizarBtn: {
-    backgroundColor: '#E2E8F0',
-    borderRadius: 20,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-  },
-  atualizarTxt: {
-    fontSize: 16,
-    color: '#475569',
-  },
-});
+function getStyles(theme) {
+  return StyleSheet.create({
+    card: {
+      backgroundColor: theme.colors.surface,
+      borderRadius: theme.borderRadius.md,
+      padding: theme.spacing.sm,
+      marginVertical: theme.spacing.xs,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.spacing.sm,
+      ...theme.shadows.sm,
+    },
+    passou: {
+      color: theme.colors.warning,
+    },
+    chegando: {
+      color: theme.colors.success,
+    },
+    aCaminho: {
+      color: theme.colors.primary,
+    },
+    atualizarBtn: {
+      backgroundColor: theme.colors.divider,
+      borderRadius: theme.borderRadius.full,
+      padding: theme.spacing.xs,
+    },
+  });
+}
