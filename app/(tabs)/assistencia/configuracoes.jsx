@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, ScrollView, StyleSheet, SafeAreaView, TouchableOpacity, Switch } from 'react-native';
+import { View, ScrollView, StyleSheet, SafeAreaView, TouchableOpacity, Switch, Share } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../../src/hooks/useTheme';
 import { useHistorico } from '../../../src/hooks/useHistorico';
@@ -246,6 +246,30 @@ export default function ConfiguracoesScreen() {
             <View style={styles.linhaEsquerda}>
               <Ionicons name="star-outline" size={20} color={theme.colors.text} />
               <Typography variant="body">Limpar favoritos</Typography>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={theme.colors.textSecondary} />
+          </TouchableOpacity>
+        </Card>
+
+        <Typography variant="caption" weight="semibold" color="textSecondary" style={styles.secaoTitulo}>
+          GERAL
+        </Typography>
+        <Card noPadding style={styles.card}>
+          <TouchableOpacity
+            style={styles.linha}
+            onPress={async () => {
+              try {
+                await Share.share({
+                  message: 'Baixe o PontualBus, o melhor aplicativo para acompanhar ônibus no Espírito Santo! 🚌',
+                });
+              } catch (error) {
+                mostrarToast('Não foi possível compartilhar');
+              }
+            }}
+          >
+            <View style={styles.linhaEsquerda}>
+              <Ionicons name="share-social-outline" size={20} color={theme.colors.text} />
+              <Typography variant="body">Compartilhar aplicativo</Typography>
             </View>
             <Ionicons name="chevron-forward" size={18} color={theme.colors.textSecondary} />
           </TouchableOpacity>
