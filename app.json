@@ -11,12 +11,17 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.pontualbus.app",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      },
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -36,10 +41,16 @@
         {
           "locationAlwaysAndWhenInUsePermission": "Precisamos da sua localização para mostrar ônibus próximos."
         }
-      ]
+      ],
+      "expo-font"
     ],
     "extra": {
-      "apiUrl": "http://192.168.70.11:3333"
-    }
+      "apiUrl": "http://10.217.227.193:3333",
+      "router": {},
+      "eas": {
+        "projectId": "8db0eaf6-7c11-45e1-9fde-dce24225dcee"
+      }
+    },
+    "owner": "setmap_band"
   }
 }
