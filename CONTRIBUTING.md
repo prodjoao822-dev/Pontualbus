@@ -15,9 +15,9 @@ Precisa testar login, Amigos ou Encontros? Suba também o backend — veja `serv
 
 ## Fluxo de branches
 
-- `main` — sempre estável, é o que vale para avaliação.
-- `pos-projeto` — branch de trabalho das melhorias do Pós-Projeto; integrada em `main` via Pull Request.
-- Para novas mudanças, crie uma branch a partir de `main` (ex.: `feat/nome-da-feature`) e abra um Pull Request.
+- `master` — sempre estável, é o que vale para avaliação.
+- `pos-projeto` — branch de trabalho das melhorias do Pós-Projeto; integrada em `master` via Pull Request.
+- Para novas mudanças, crie uma branch a partir de `master` (ex.: `feat/nome-da-feature`) e abra um Pull Request.
 
 ## Padrão de commits
 

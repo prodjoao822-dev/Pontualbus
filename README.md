@@ -174,7 +174,7 @@ pontualbus/
 
 ## 🌿 Branches
 
-- `main` — versão estável (Projeto Integrador de 4 dias)
+- `master` — versão estável (Projeto Integrador de 4 dias)
 - `pos-projeto` — melhorias do Pós-Projeto (2 noites), integrada via Pull Request
 
 Veja `CONTRIBUTING.md` para como clonar, instalar e contribuir.
