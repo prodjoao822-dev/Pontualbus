@@ -1,8 +1,12 @@
 # 🚌 PontualBus
 
-Aplicativo mobile de mobilidade urbana desenvolvido como **Projeto Integrador** do Curso Técnico em Desenvolvimento de Sistemas — CEDTEC Serra 2025.
+> Consulte linhas, horários e a distância até seu ônibus favorito em tempo real — sem depender de internet de operadora ou app oficial fora do ar.
 
-O PontualBus permite consultar linhas de ônibus, horários, paradas e salvar favoritos, inspirado no sistema de transporte público da Grande Vitória (ES).
+Aplicativo mobile de mobilidade urbana desenvolvido como **Projeto Integrador** do Curso Técnico em Desenvolvimento de Sistemas — CEDTEC Serra 2025, evoluído no Pós-Projeto de organização e publicação no GitHub.
+
+## 🎯 Problema que resolve
+
+Na Grande Vitória (ES), quem depende de ônibus para ir ao trabalho ou à faculdade frequentemente não sabe se o próximo veículo já passou, quanto falta para ele chegar, ou qual linha favorita está mais perto de casa. O PontualBus resolve isso com consulta offline de linhas/horários/paradas via dados locais, favoritos organizados por categoria (Casa, Trabalho, Faculdade...) e uma tela "Meu Dia" que já mostra o status das linhas mais usadas assim que o app abre.
 
 ---
 
@@ -16,17 +20,27 @@ O PontualBus permite consultar linhas de ônibus, horários, paradas e salvar fa
 
 ---
 
+## 📸 Telas
+
+> ⚠️ Prints ainda não adicionados — capture 3 a 5 telas do app rodando (Expo Go ou emulador), salve em `assets/screenshots/` e referencie aqui antes da entrega final (ver checklist no `ROADMAP.md`).
+
+| Meu Dia | Linhas | Favoritos |
+|---|---|---|
+| ![meu-dia](assets/screenshots/meu-dia.png) | ![linhas](assets/screenshots/linhas.png) | ![favoritos](assets/screenshots/favoritos.png) |
+
+---
+
 ## 📱 Telas do Aplicativo
 
 | Tela | Descrição |
 |---|---|
-| Home | Busca rápida e destaques de linhas |
-| Mapa | Visualização de paradas e rotas no mapa |
-| Linhas | Listagem e busca de todas as linhas |
+| Meu Dia | Resumo do dia: lembrete de horário habitual e status ao vivo das linhas favoritas |
+| Linhas | Listagem e busca de todas as linhas (por número, nome ou parada/terminal) |
 | Detalhe da Linha | Horários, paradas e trajeto de uma linha |
-| Favoritos | Linhas e paradas salvas pelo usuário |
+| Mapa | Visualização de paradas e rotas no mapa |
+| Favoritos | Linhas salvas pelo usuário, agrupadas por categoria (Casa, Trabalho, Faculdade...) |
 | Notificações | Alertas configurados de chegada de ônibus |
-| Assistência | Hub de suporte: Recarga, Pontos de recarga, Wi-Fi a bordo, Amigos / Amigos Próximos, Encontros, Fale conosco, Configurações e Sobre (Amigos/Encontros exigem login) |
+| Assistência | Hub de suporte: Recarga, Pontos de recarga, Wi-Fi a bordo, Amigos / Amigos Próximos, Encontros, Fale conosco, Configurações e Sobre (Amigos/Encontros exigem login; status do backend visível na tela de Amigos) |
 
 ---
 
@@ -35,12 +49,15 @@ O PontualBus permite consultar linhas de ônibus, horários, paradas e salvar fa
 | Tecnologia | Versão | Uso |
 |---|---|---|
 | React Native | 0.81.5 | Framework mobile |
-| Expo SDK | 54.0.x | Plataforma de desenvolvimento |
+| Expo SDK | ~54.0.36 | Plataforma de desenvolvimento |
 | Expo Router | 6.0.x | Navegação file-based |
 | react-native-maps | 1.20.1 | Mapa interativo |
 | expo-location | ~19.0.x | GPS e localização |
 | expo-notifications | ~0.32.x | Notificações locais |
+| expo-haptics | ~15.0.x | Feedback tátil |
 | AsyncStorage | latest SDK 54 | Persistência local |
+| Node.js + Express | — | Backend (`/server`) para login, Amigos e Encontros |
+| Supabase (Postgres) | — | Banco de dados do backend |
 
 ---
 
@@ -54,8 +71,8 @@ O PontualBus permite consultar linhas de ônibus, horários, paradas e salvar fa
 
 ```bash
 # Clone o repositório
-git clone https://github.com/[usuario]/pontualbus.git
-cd pontualbus
+git clone https://github.com/CedtecProjeto/PontualBus.git
+cd PontualBus
 
 # Instale as dependências
 npm install
@@ -69,6 +86,9 @@ npx expo start
 2. Escaneie o QR Code exibido no terminal
 3. O app será carregado automaticamente
 
+### Backend (opcional — só necessário para Amigos/Encontros/login)
+O app funciona sem o backend (Linhas, Mapa, Favoritos e Meu Dia usam dados locais). Para testar login, Amigos e Encontros, veja `server/README.md`.
+
 ---
 
 ## 📂 Estrutura do Projeto
@@ -79,8 +99,9 @@ pontualbus/
 │   ├── _layout.jsx             # Stack raiz (Theme + Auth providers)
 │   ├── index.jsx               # Boas-vindas (entrada do app)
 │   ├── login.jsx                # Login simplificado (opcional)
-│   └── (tabs)/                  # Tab Navigator (5 tabs)
+│   └── (tabs)/                  # Tab Navigator (6 tabs)
 │       ├── _layout.jsx
+│       ├── index.jsx             # Tab Meu Dia (resumo + favoritos ao vivo)
 │       ├── linhas/               # Tab Linhas (busca + lista + histórico)
 │       │   ├── index.jsx
 │       │   └── [id].jsx           # Detalhe da linha
@@ -127,6 +148,7 @@ pontualbus/
 - [x] AsyncStorage integrado (favoritos, histórico de buscas, tema, alertas)
 - [ ] Polimento visual e testes em dispositivo físico (pendente validação final)
 - [x] Funcionalidades extras pós-MVP: Amigos / Amigos Próximos / Encontros com backend próprio (Node.js/Express + Supabase), login opcional
+- [x] Pós-Projeto (branch `pos-projeto`): tela Meu Dia, favoritos por categoria, busca por parada, indicador de status do backend, fix de navegação no login
 
 ---
 
@@ -150,4 +172,14 @@ pontualbus/
 
 ---
 
+## 🌿 Branches
+
+- `main` — versão estável (Projeto Integrador de 4 dias)
+- `pos-projeto` — melhorias do Pós-Projeto (2 noites), integrada via Pull Request
+
+Veja `CONTRIBUTING.md` para como clonar, instalar e contribuir.
+
+---
+
 *CEDTEC Serra · Projeto Integrador React Native + Expo Go · 2025*
+*Pós-Projeto — Evolução do App e Publicação no GitHub · 2025*
