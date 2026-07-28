@@ -13,6 +13,7 @@ import { useFavoritos } from '../../../src/hooks/useFavoritos';
 import { useHistorico } from '../../../src/hooks/useHistorico';
 import paradasData from '../../../src/data/paradas.json';
 import { calcularDistancia, formatarDistancia } from '../../../src/utils/distancia';
+import { useLinhaProxima } from '../../../src/hooks/useLinhaProxima';
 
 export default function LinhasScreen() {
   const router = useRouter();
@@ -21,56 +22,10 @@ export default function LinhasScreen() {
   const { busca, setBusca, linhas, getLinhaById } = useLinhas();
   const { favoritos, ehFavorito, alternarFavorito } = useFavoritos();
   const { historico, adicionarBusca, limparHistorico } = useHistorico();
-  const [linhaProxima, setLinhaProxima] = useState(null);
+  const { linhaProxima } = useLinhaProxima(favoritos, getLinhaById);
 
   const mostrarBuscasRecentes = !busca.trim() && historico.length > 0;
 
-  // Linha favorita mais próxima: cruza favoritos + paradas.json (linha -> parada)
-  // e usa a localização atual para achar a menor distância. Best-effort: sem
-  // permissão de GPS ou sem favoritos, o card simplesmente não aparece.
-  useEffect(() => {
-    if (favoritos.length === 0) {
-      setLinhaProxima(null);
-      return;
-    }
-
-    let cancelado = false;
-
-    (async () => {
-      try {
-        const { status } = await Location.requestForegroundPermissionsAsync();
-        if (status !== 'granted') return;
-
-        const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
-
-        let maisProxima = null;
-        for (const parada of paradasData) {
-          const idsFavoritosNaParada = parada.linhas.filter((id) => favoritos.includes(id));
-          if (idsFavoritosNaParada.length === 0) continue;
-
-          const distanciaKm = calcularDistancia(
-            pos.coords.latitude,
-            pos.coords.longitude,
-            parada.lat,
-            parada.lng
-          );
-
-          for (const linhaId of idsFavoritosNaParada) {
-            const linha = getLinhaById(linhaId);
-            if (linha && (!maisProxima || distanciaKm < maisProxima.distanciaKm)) {
-              maisProxima = { linha, parada, distanciaKm };
-            }
-          }
-        }
-
-        if (!cancelado) setLinhaProxima(maisProxima);
-      } catch {
-        if (!cancelado) setLinhaProxima(null);
-      }
-    })();
-
-    return () => { cancelado = true; };
-  }, [favoritos]);
 
   return (
     <SafeAreaView style={styles.safeArea}>
