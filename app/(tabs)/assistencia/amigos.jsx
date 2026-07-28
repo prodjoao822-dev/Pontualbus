@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, ScrollView, TouchableOpacity, StyleSheet, SafeAreaView } from 'react-native';
 import { useRouter } from 'expo-router';
 import * as Location from 'expo-location';
@@ -12,7 +12,11 @@ import { Button } from '../../../src/components/ui/Button';
 import { Input } from '../../../src/components/ui/Input';
 import { EmptyState } from '../../../src/components/ui/EmptyState';
 import { Toast } from '../../../src/components/ui/Toast';
+import { Badge } from '../../../src/components/ui/Badge';
 import { AuthGate } from '../../../src/components/AuthGate';
+import { verificarStatusBackend } from '../../../src/services/api/statusService';
+
+const INTERVALO_VERIFICACAO_MS = 15000;
 
 export default function AmigosScreen() {
   return (
@@ -30,11 +34,31 @@ function AmigosConteudo() {
   const [nome, setNome] = useState('');
   const [carregando, setCarregando] = useState(false);
   const [toast, setToast] = useState({ visible: false, message: '' });
+  const [statusBackend, setStatusBackend] = useState('verificando');
 
   const mostrarToast = (message) => {
     setToast({ visible: true, message });
     setTimeout(() => setToast({ visible: false, message: '' }), 1800);
   };
+
+  useEffect(() => {
+    let ativo = true;
+
+    const checar = async () => {
+      const online = await verificarStatusBackend();
+      if (ativo) {
+        setStatusBackend(online ? 'online' : 'offline');
+      }
+    };
+
+    checar();
+    const intervalo = setInterval(checar, INTERVALO_VERIFICACAO_MS);
+
+    return () => {
+      ativo = false;
+      clearInterval(intervalo);
+    };
+  }, []);
 
   const handleAdicionar = async () => {
     if (!nome.trim()) {
@@ -60,9 +84,20 @@ function AmigosConteudo() {
     }
   };
 
+  const badgeStatusBackend = {
+    verificando: { label: 'Verificando...', variant: 'warning' },
+    online: { label: 'Backend online', variant: 'success' },
+    offline: { label: 'Backend offline', variant: 'error' },
+  }[statusBackend];
+
   return (
     <SafeAreaView style={styles.safeArea}>
-      <Header showBack title="Amigos" border={false} />
+      <Header
+        showBack
+        title="Amigos"
+        border={false}
+        rightElement={<Badge label={badgeStatusBackend.label} variant={badgeStatusBackend.variant} />}
+      />
 
       <ScrollView contentContainerStyle={styles.content}>
         <Card style={styles.avisoCard} shadow="none">

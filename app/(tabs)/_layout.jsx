@@ -15,6 +15,13 @@ export default function TabsLayout() {
       }}
     >
       <Tabs.Screen
+        name="index"
+        options={{
+          title: 'Meu Dia',
+          tabBarIcon: ({ color }) => <Ionicons name="sunny" size={22} color={color} />,
+        }}
+      />
+      <Tabs.Screen
         name="linhas/index"
         options={{
           title: 'Linhas',

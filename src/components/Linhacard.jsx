@@ -1,4 +1,7 @@
-import { View, Text, StyleSheet } from 'react-native';
+import React from 'react';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
+import { Typography } from './ui/Typography';
+import { useTheme } from '../hooks/useTheme';
 
 export default function LinhaCard({
   numero,
@@ -6,97 +9,76 @@ export default function LinhaCard({
   minutosParaChegar,
   jaPassou,
   proximoHorario,
+  onPress
 }) {
+  const { theme } = useTheme();
+  const styles = getStyles(theme);
 
   function renderizarStatus() {
-
     if (jaPassou) {
       return (
-        <Text style={styles.proximo}>
+        <Typography variant="body" weight="semibold" style={styles.proximo}>
           Já passou • Próximo: {proximoHorario}
-        </Text>
+        </Typography>
       );
     }
-
     return (
-      <Text style={styles.chegando}>
+      <Typography variant="body" weight="semibold" style={styles.chegando}>
         Chega em {minutosParaChegar} min
-      </Text>
+      </Typography>
     );
-
   }
 
+  const CardComponent = onPress ? TouchableOpacity : View;
+
   return (
-
-    <View style={styles.card}>
-
+    <CardComponent 
+      style={styles.card} 
+      onPress={onPress}
+      activeOpacity={0.8}
+    >
       <View style={styles.informacoes}>
-
-        <Text style={styles.numero}>
+        <Typography variant="h2" weight="bold" style={styles.numero}>
           {numero}
-        </Text>
-
-        <Text style={styles.nome}>
+        </Typography>
+        <Typography variant="body" color="textSecondary" style={styles.nome}>
           {nome}
-        </Text>
-
+        </Typography>
       </View>
-
       <View style={styles.status}>
-
         {renderizarStatus()}
-
       </View>
-
-    </View>
-
+    </CardComponent>
   );
-
 }
 
-const styles = StyleSheet.create({
-
-  card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
-    padding: 16,
-    marginVertical: 8,
-    marginHorizontal: 16,
-
-    shadowColor: '#000',
-    shadowOpacity: 0.08,
-    shadowRadius: 6,
-    elevation: 3,
-  },
-
-  informacoes: {
-    marginBottom: 10,
-  },
-
-  numero: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    color: '#1E293B',
-  },
-
-  nome: {
-    fontSize: 16,
-    color: '#64748B',
-    marginTop: 2,
-  },
-
-  status: {
-    marginTop: 6,
-  },
-
-  chegando: {
-    color: '#16A34A',
-    fontWeight: '600',
-  },
-
-  proximo: {
-    color: '#EA580C',
-    fontWeight: '600',
-  },
-
-});
+function getStyles(theme) {
+  return StyleSheet.create({
+    card: {
+      backgroundColor: theme.colors.surface,
+      borderRadius: theme.borderRadius.md,
+      padding: theme.spacing.md,
+      marginVertical: theme.spacing.sm,
+      marginHorizontal: theme.spacing.md,
+      ...theme.shadows.sm,
+    },
+    informacoes: {
+      marginBottom: theme.spacing.sm,
+    },
+    numero: {
+      color: theme.colors.text,
+    },
+    nome: {
+      marginTop: 2,
+    },
+    status: {
+      marginTop: 6,
+    },
+    chegando: {
+      color: theme.colors.success,
+    },
+    proximo: {
+      color: theme.colors.warning,
+    },
+  });
+}

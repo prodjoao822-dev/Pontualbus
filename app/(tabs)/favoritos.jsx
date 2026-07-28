@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, FlatList, TouchableOpacity, StyleSheet, SafeAreaView } from 'react-native';
+import React, { useMemo } from 'react';
+import { View, SectionList, TouchableOpacity, StyleSheet, SafeAreaView } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../src/hooks/useTheme';
@@ -15,10 +15,25 @@ export default function FavoritosScreen() {
   const router = useRouter();
   const { theme } = useTheme();
   const styles = getStyles(theme);
-  const { favoritos, alternarFavorito } = useFavoritos();
-  const { todasAsLinhas } = useLinhas();
+  const { favoritos, alternarFavorito, obterCategoria } = useFavoritos();
+  const { getLinhaById } = useLinhas();
 
-  const linhasFavoritas = todasAsLinhas.filter(l => favoritos.includes(l.id));
+  const sections = useMemo(() => {
+    const grouped = favoritos.reduce((acc, fav) => {
+      const linha = getLinhaById(fav.id);
+      if (!linha) return acc;
+      
+      const cat = fav.categoria || 'Geral';
+      if (!acc[cat]) acc[cat] = [];
+      acc[cat].push(linha);
+      return acc;
+    }, {});
+
+    return Object.keys(grouped).map(key => ({
+      title: key,
+      data: grouped[key]
+    })).sort((a, b) => a.title.localeCompare(b.title));
+  }, [favoritos, getLinhaById]);
 
   const renderStatus = (numeroLinha) => {
     const { minutosParaChegar, jaPassou, proximoHorario, status } = calcularProximo(numeroLinha);
@@ -40,23 +55,31 @@ export default function FavoritosScreen() {
       <View style={styles.container}>
         <View style={styles.header}>
           <Typography variant="h2" weight="bold">
-            Favoritos
+            Favoritos Inteligentes
           </Typography>
         </View>
 
-        <FlatList
-          data={linhasFavoritas}
+        <SectionList
+          sections={sections}
           keyExtractor={item => item.id}
           contentContainerStyle={styles.lista}
           ListEmptyComponent={
             <EmptyState
               icon="star-outline"
               title="Nenhum favorito"
-              description="Na aba Linhas, toque na estrela de uma linha para salvá-la aqui e ter acesso rápido."
+              description="Na aba Linhas, toque na estrela de uma linha para salvá-la."
               actionTitle="Buscar Linhas"
               onAction={() => router.push('/(tabs)/linhas')}
             />
           }
+          renderSectionHeader={({ section: { title } }) => (
+            <View style={styles.sectionHeader}>
+              <Ionicons name={getIconForCategory(title)} size={18} color={theme.colors.primary} />
+              <Typography variant="h4" weight="bold" color="primary">
+                {title.toUpperCase()}
+              </Typography>
+            </View>
+          )}
           renderItem={({ item }) => (
             <Card
               style={styles.card}
@@ -101,6 +124,17 @@ export default function FavoritosScreen() {
   );
 }
 
+function getIconForCategory(cat) {
+  switch (cat.toLowerCase()) {
+    case 'casa': return 'home';
+    case 'trabalho': return 'briefcase';
+    case 'faculdade': return 'school';
+    case 'igreja': return 'business';
+    case 'academia': return 'barbell';
+    default: return 'bookmark';
+  }
+}
+
 function getStyles(theme) {
   return StyleSheet.create({
     safeArea: {
@@ -120,10 +154,17 @@ function getStyles(theme) {
       paddingHorizontal: theme.spacing.md,
       paddingBottom: theme.spacing.xl,
       flexGrow: 1,
-      gap: theme.spacing.md,
+    },
+    sectionHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      paddingVertical: theme.spacing.md,
+      backgroundColor: theme.colors.background,
     },
     card: {
       padding: theme.spacing.md,
+      marginBottom: theme.spacing.md,
     },
     cardHeader: {
       flexDirection: 'row',
@@ -157,3 +198,4 @@ function getStyles(theme) {
     },
   });
 }
+

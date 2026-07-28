@@ -8,7 +8,7 @@
 import Constants from 'expo-constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const BASE_URL = Constants.expoConfig?.extra?.apiUrl ?? 'http://localhost:3333';
+export const BASE_URL = Constants.expoConfig?.extra?.apiUrl ?? 'http://localhost:3333';
 export const CHAVE_USUARIO = '@pontualbus:usuario';
 
 async function request(caminho, { method = 'GET', body, comAuth = false } = {}) {
